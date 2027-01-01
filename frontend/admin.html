@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CafeFlow — Admin Dashboard</title>
+
+  <link rel="stylesheet" href="./admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <header class="admin-header">
+    <div class="admin-brand">
+      <span>✳</span>
+      <div>
+        <h1>cafe&flow</h1>
+        <small>ADMIN DASHBOARD</small>
+      </div>
+    </div>
+
+    <button id="logout-btn" hidden>Logout</button>
+  </header>
+
+  <main class="dashboard">
+
+    <section id="login-section" class="orders-section">
+      <div class="welcome">
+        <div>
+          <p>CAFE MANAGEMENT</p>
+          <h2>Admin <em>Login.</em></h2>
+          <span>Login to manage your cafe orders.</span>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <label for="admin-email">Email</label>
+        <input id="admin-email" type="email"
+          placeholder="Enter admin email" required>
+
+        <label for="admin-password">Password</label>
+        <input id="admin-password" type="password"
+          placeholder="Enter password" required>
+
+        <button type="submit" id="login-btn">
+          Login to Dashboard →
+        </button>
+
+        <p id="login-message"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-section" hidden>
+
+      <div class="welcome">
+        <div>
+          <p>CAFE MANAGEMENT</p>
+          <h2>Order <em>Dashboard.</em></h2>
+          <span>Manage your cafe orders.</span>
+        </div>
+
+        <button id="refresh-orders">↻ Refresh</button>
+      </div>
+
+      <section class="stats">
+        <article class="stat-card">
+          <span>Total Orders</span>
+          <strong id="total-orders">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Pending</span>
+          <strong id="pending-orders">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Preparing</span>
+          <strong id="preparing-orders">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Completed</span>
+          <strong id="completed-orders">0</strong>
+        </article>
+      </section>
+
+      <section class="orders-section">
+        <div class="orders-heading">
+          <div>
+            <p>YOUR CAFE</p>
+            <h2>Incoming orders</h2>
+          </div>
+
+          <select id="status-filter">
+            <option value="all">All orders</option>
+            <option value="pending">Pending</option>
+            <option value="preparing">Preparing</option>
+            <option value="ready">Ready</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div id="orders-list" class="orders-list">
+          <p class="loading">Loading orders...</p>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+<script src="./admin.js"></script>
+
+  <script src="./admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+
+*{box-sizing:border-box}
+:root{--cream:#f7f1e8;--paper:#fffdf8;--ink:#321b13;--brown:#552719;--orange:#b9411d;--sage:#dce5d5;--sage-deep:#637b65;--muted:#837a70;--line:#e9dfd2}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;padding-bottom:90px}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.topbar{height:68px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--cream);border-bottom:1px solid #e8ded1;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:9px;color:var(--brown);font:900 19px "Nunito",sans-serif;line-height:1}
+.brand-icon{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--sage);color:var(--sage-deep);font-size:20px}
+.brand-amp{color:var(--orange)}
+.brand small{display:block;margin-top:4px;font:700 6px "DM Sans",sans-serif;letter-spacing:1.5px;color:#938579}
+.table-pill{border:1px solid #d9cdbd;border-radius:30px;padding:8px 13px;color:#69584a;font-size:8px;letter-spacing:1.3px;font-weight:700}
+.table-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7a9a70;margin-right:7px}
+.cart-top{display:flex;align-items:center;gap:8px;border:0;border-radius:30px;background:var(--orange);color:white;padding:9px 13px;font-size:10px;font-weight:700}
+.cart-top b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#fff1df;color:var(--brown);font-size:9px}
+
+.hero{min-height:430px;position:relative;overflow:hidden;background:var(--cream);padding:62px 10% 55px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#b6a48c40 .7px,transparent .7px);background-size:13px 13px;opacity:.4}
+.hero-copy{position:relative;z-index:2;width:53%;max-width:600px}
+.eyebrow{margin:0 0 17px;color:var(--orange);font-size:8px;font-weight:800;letter-spacing:2px}
+.eyebrow span{display:inline-block;width:22px;height:2px;background:var(--orange);margin:0 8px 3px 0}
+h1,h2{font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:-2px;margin:0}
+h1{font-size:clamp(48px,6.8vw,83px);line-height:.96;color:var(--brown)}
+h1 em,h2 em{color:var(--orange);font-style:normal}
+.hero-text{max-width:360px;color:#786c61;font-size:12px;line-height:1.8;margin:19px 0 22px}
+.hero-cta{display:inline-flex;align-items:center;gap:23px;background:var(--orange);color:white;padding:12px 17px;border-radius:30px;font-size:9px;font-weight:700;box-shadow:0 7px 17px #a53a1e25}
+.hero-cta:hover{background:#963416}
+.hero-rating{margin-top:23px;color:#817468;font-size:8px;letter-spacing:.4px}
+.hero-rating span{color:#d18b35;letter-spacing:2px;margin-right:7px}
+.hero-visual{position:absolute;right:9%;top:35px;width:38%;height:350px;display:grid;place-items:center}
+.hero-blob{position:absolute;width:310px;height:310px;border-radius:48% 52% 55% 45%;background:#d9e2d1;transform:rotate(-15deg)}
+.hero-food{position:relative;width:280px;height:300px;object-fit:cover;border-radius:48% 48% 44% 44%;mix-blend-mode:multiply;filter:drop-shadow(0 18px 18px #42271830);transform:rotate(5deg)}
+.hero-sticker{position:absolute;right:0;bottom:34px;background:var(--orange);color:white;width:76px;height:76px;border-radius:45% 55% 50% 40%;display:grid;place-content:center;text-align:center;font:900 13px/1.05 "Nunito",sans-serif;transform:rotate(10deg);box-shadow:0 8px 20px #9d3d252b}
+.hero-sticker b{color:#ffdda0}
+.spark{position:absolute;color:var(--orange);font-size:24px}
+.spark-one{top:18px;right:25px}
+.spark-two{bottom:40px;left:4px;font-size:17px}
+.hero-bottom{position:absolute;bottom:16px;left:10%;right:10%;display:flex;justify-content:space-between;color:#938779;font-size:7px;letter-spacing:1.5px;font-weight:700}
+
+.menu-section{max-width:1250px;margin:auto;padding:58px 7% 42px}
+.section-intro{display:flex;justify-content:space-between;align-items:end;gap:25px}
+.eyebrow.dark{color:#9a5b39;margin-bottom:9px}
+h2{font-size:clamp(33px,4.4vw,49px);line-height:1.05;color:var(--brown)}
+.intro-aside{margin:0 0 3px;color:#66594e;font-size:10px;line-height:1.7;text-align:right}
+.intro-aside span{color:#978b7e;font-size:9px}
+.menu-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:29px;border-bottom:1px solid var(--line)}
+.category-nav{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.category-nav::-webkit-scrollbar{display:none}
+.category{white-space:nowrap;border:1px solid transparent;border-radius:25px;background:#f3eee6;color:#65594e;padding:9px 14px;font-size:9px;font-weight:700;transition:.2s}
+.category.active,.category:hover{background:var(--brown);color:white}
+.category span{color:#f2c78a;margin-left:4px}
+.search-box{display:flex;align-items:center;gap:6px;min-width:155px;padding:0 0 12px;color:#a45b38}
+.search-box span{font-size:21px}
+.search-box input{width:145px;border:0;outline:0;background:transparent;color:var(--ink);font-size:9px}
+.search-box input::placeholder{color:#9b9085}
+.menu-subhead{display:flex;align-items:center;gap:10px;margin:23px 0 17px}
+.subhead-star{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sage);color:var(--sage-deep);font-size:16px}
+.menu-subhead div{display:flex;flex-direction:column;gap:2px}
+.menu-subhead strong{font:800 13px "Nunito",sans-serif;color:var(--brown)}
+.menu-subhead small{font-size:8px;color:#92867a}
+.subhead-line{height:1px;background:var(--line);flex:1;margin-left:7px}
+.subhead-count{font-size:7px;letter-spacing:1px;color:#9a8c7d}
+.menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.food-card{position:relative;min-width:0;background:#fff;border:1px solid #eee7dc;border-radius:13px;padding:7px;box-shadow:0 8px 22px #58351a0a;transition:transform .2s,box-shadow .2s}
+.food-card:hover{transform:translateY(-4px);box-shadow:0 15px 28px #58351a16}
+.food-image{height:160px;position:relative;border-radius:9px;background:#e9e1d5 center/cover no-repeat;overflow:hidden}
+.food-label{position:absolute;top:9px;left:9px;background:#fff8e9;color:#8c3b20;padding:6px 8px;border-radius:20px;font-size:6px;letter-spacing:.8px;font-weight:800}
+.veg-dot{position:absolute;top:9px;right:9px;width:14px;height:14px;border:1px solid #4c8b55;background:#fff;display:grid;place-items:center}
+.veg-dot:after{content:"";width:6px;height:6px;border-radius:50%;background:#4c8b55}
+.food-details{padding:11px 5px 5px}
+.food-title-row{display:flex;justify-content:space-between;align-items:start;gap:5px}
+.food-title{font:900 14px/1.15 "Nunito",sans-serif;color:var(--brown);margin:0}
+.food-price{font-size:10px;font-weight:800;color:var(--orange);white-space:nowrap;padding-top:2px}
+.food-desc{font-size:8px;line-height:1.55;color:#8b8177;margin:6px 0 10px;min-height:25px}
+.food-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f1ece4;padding-top:9px}
+.food-category{font-size:7px;color:#a19689;letter-spacing:.7px;text-transform:uppercase}
+.add-btn{border:0;border-radius:20px;background:var(--sage);color:#405d45;padding:7px 11px;font-size:8px;font-weight:800}
+.add-btn:hover{background:var(--sage-deep);color:white}
+.qty-control{display:flex;align-items:center;gap:8px;color:var(--brown);font-size:10px;font-weight:800}
+.qty-control button{width:21px;height:21px;border:0;border-radius:50%;background:var(--sage);color:#3e6246;font-weight:800}
+.empty-state{text-align:center;padding:45px;color:var(--muted);font-size:12px}
+.sample-note{text-align:center;color:#a59a8e;font-size:8px;margin:23px 0 0}
+
+.little-note{max-width:1100px;margin:15px auto 65px;padding:22px 7%;border-radius:22px;background:#e3e9dd;display:flex;align-items:center;gap:35px;position:relative;overflow:hidden}
+.note-photo{width:35%;height:175px;flex-shrink:0;border-radius:13px;background:url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85") center/cover}
+.note-copy{max-width:400px}
+.note-copy h2{font-size:34px}
+.note-copy>p:last-child{font-size:10px;line-height:1.8;color:#6e786d;max-width:340px}
+.note-flower{position:absolute;right:25px;bottom:-18px;font-size:95px;color:#9eb39a55}
+
+.cart-float{position:fixed;z-index:8;bottom:16px;left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 26px));display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--brown);border:1px solid #d4ad68;color:white;box-shadow:0 12px 35px #321b1340;text-align:left;border-radius:9px}
+.bag-icon{font-size:22px;color:#f1ce8a}
+.cart-float>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1}
+.cart-float strong{font-size:10px}
+.cart-float small{font-size:8px;color:#ddcfc0}
+.cart-float>b{font-size:11px;color:#f3cf8b}
+.cart-arrow{font-size:17px;color:#f3cf8b}
+
+/* CART PANEL */
+.overlay{position:fixed;inset:0;background:#21150fc2;z-index:20;display:flex;justify-content:flex-end}
+.overlay[hidden]{display:none}
+.cart-panel{width:min(440px,100%);height:100%;overflow-y:auto;background:var(--paper);padding:28px 25px;box-shadow:-20px 0 60px #0003}
+.cart-head{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid var(--line);padding-bottom:18px}
+.close-cart{border:0;background:#f0e9df;color:var(--brown);width:33px;height:33px;border-radius:50%;font-size:22px}
+.cart-items{padding:9px 0}
+.cart-line{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-line-info{flex:1}
+.cart-line-info strong{display:block;font:800 13px "Nunito",sans-serif;color:var(--brown)}
+.cart-line-info small{font-size:8px;color:var(--muted)}
+.cart-line-total{font-size:10px;font-weight:800;color:var(--orange)}
+.cart-empty{padding:25px 0;color:var(--muted);font-size:11px}
+.checkout-fields{display:grid;gap:12px;padding:13px 0 18px}
+.checkout-fields label{display:grid;gap:6px;color:#6c5d50;font-size:9px;font-weight:700}
+.checkout-fields input,.checkout-fields textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:#fff;padding:11px;outline-color:#b7c7ad;font-size:11px;color:var(--ink);resize:vertical}
+.checkout-fields input[readonly]{background:#f4f0e8;color:#82786d}
+.bill-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;color:#7c7167;font-size:10px}
+.bill-row strong{color:var(--ink);text-align:right}
+.total-row{border-top:1px solid var(--line);font-size:13px;font-weight:800;color:var(--brown);padding-top:14px}
+.place-order{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding:14px 16px;border:0;border-radius:7px;background:var(--orange);color:white;font-size:11px;font-weight:800;transition:.2s}
+.place-order:hover{background:#963416}
+.place-order:disabled{opacity:.45;cursor:not-allowed}
+.prototype-message{font-size:8px;color:#9b9186;line-height:1.5;text-align:center;margin-top:14px}
+
+/* CHECKOUT STEP */
+#checkout-step[hidden],#cart-review[hidden]{display:none}
+#checkout-step h3{font:900 17px "Nunito",sans-serif;color:var(--brown);margin:22px 0 12px}
+#checkout-summary{padding:5px 0 12px;border-bottom:1px solid var(--line)}
+.payment-option{display:flex;align-items:center;gap:11px;margin:10px 0;padding:15px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--brown);font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.payment-option input{accent-color:var(--orange);width:16px;height:16px}
+.payment-option.selected{border-color:var(--orange);background:#fff6ee}
+#back-to-cart{margin-top:20px;border:0;background:transparent;color:var(--brown);font-size:10px;font-weight:700;padding:10px 0}
+#confirm-order{margin-top:8px}
+
+.toast{position:fixed;z-index:30;left:50%;bottom:86px;transform:translate(-50%,15px);opacity:0;background:var(--sage-deep);color:white;padding:10px 15px;border-radius:30px;font-size:9px;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;background:var(--brown);color:#e8d9c8;font-size:8px}
+.footer-brand{font:900 16px "Nunito",sans-serif;color:white}
+.footer-brand span{color:#efbd78}
+
+@media(max-width:800px){
+  .topbar{height:62px;padding:0 5%}
+  .hero{min-height:390px;padding:48px 7%}
+  .hero-copy{width:65%}
+  .hero-visual{right:0;width:42%;opacity:.8}
+  .hero-food{width:205px;height:240px}
+  .hero-blob{width:230px;height:230px}
+  .hero-sticker{right:5px;width:62px;height:62px;font-size:11px}
+  .hero-bottom{left:7%;right:7%}
+  .menu-section{padding:44px 5% 30px}
+  .section-intro{align-items:start;flex-direction:column;gap:10px}
+  .intro-aside{text-align:left}
+  .menu-tools{display:block;margin-top:20px}
+  .category-nav{padding-bottom:12px}
+  .search-box{padding:9px 0 12px}
+  .search-box input{width:100%}
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .food-image{height:135px}
+  .food-details{padding:9px 4px 4px}
+  .food-title{font-size:12px}
+  .food-price{font-size:9px}
+  .food-desc{font-size:7px;min-height:35px}
+  .food-category{font-size:6px}
+  .add-btn{padding:7px 9px;font-size:7px}
+  .little-note{margin:10px 5% 55px;padding:17px;gap:17px}
+  .note-photo{width:34%;height:140px}
+  .note-copy h2{font-size:26px}
+  .note-copy>p:last-child{font-size:8px}
+  .note-flower{font-size:60px;right:8px}
+}
+
+@media(max-width:390px){
+  .hero-copy{width:75%}
+  .hero-visual{right:-55px;opacity:.55}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .food-image{height:120px}
+  .food-title{font-size:11px}
+  .little-note{display:block}
+  .note-photo{width:100%;height:130px;margin-bottom:15px}
+  .note-copy h2{font-size:29px}
+  .cart-top-label{display:none}
+  .cart-panel{padding:22px 18px}
+}

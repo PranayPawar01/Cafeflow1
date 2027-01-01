@@ -1,0 +1,284 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f0e7">
+  <title>CafeFlow — Menu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase library: must load before script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CafeFlow menu">
+      <span class="brand-icon">✳</span>
+      <span>cafe<span class="brand-amp">&</span>flow
+        <small>GOOD FOOD · GOOD MOOD</small>
+      </span>
+    </a>
+
+    <div class="table-pill">
+      <i></i>
+      <span id="table-label">TABLE 01</span>
+    </div>
+
+    <button class="cart-top" id="open-cart" aria-label="Open cart">
+      <span class="bag-symbol">▱</span>
+      <span class="cart-top-label">My order</span>
+      <b id="cart-count">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> YOUR LITTLE CAFE CORNER</p>
+
+        <h1>A little bite.<br>A big <em>delight.</em></h1>
+
+        <p class="hero-text">
+          Freshly made favourites, lovely little treats and sips worth slowing down for.
+        </p>
+
+        <a class="hero-cta" href="#menu">
+          Explore the menu <span>↘</span>
+        </a>
+
+        <div class="hero-rating">
+          <span>★★★★★</span> made fresh, just for you
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+
+        <img class="hero-food"
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=88"
+          alt="Coffee and cafe treats">
+
+        <div class="hero-sticker">made<br>with <b>love</b> ♡</div>
+        <span class="spark spark-one">✳</span>
+        <span class="spark spark-two">✦</span>
+      </div>
+
+      <div class="hero-bottom">
+        <span>FRESHLY PREPARED</span>
+        <span>TAKE A LOOK AROUND ↓</span>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow dark">SOMETHING FOR EVERY CRAVING</p>
+          <h2>Made for <em>curious palates.</em></h2>
+        </div>
+
+        <p class="intro-aside">
+          Good things are just a tap away.<br>
+          <span>Choose a category and find your favourite.</span>
+        </p>
+      </div>
+
+      <div class="menu-tools">
+        <nav class="category-nav" id="categories" aria-label="Menu categories">
+          <button class="category active" data-category="All">
+            All treats <span>3</span>
+          </button>
+          <button class="category" data-category="Coffee">Coffee</button>
+          <button class="category" data-category="Sandwiches">Sandwiches</button>
+          <button class="category" data-category="Pizza">Pizza</button>
+        </nav>
+
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="search" type="search"
+            placeholder="Search the menu" aria-label="Search menu">
+        </label>
+      </div>
+
+      <div class="menu-subhead">
+        <span class="subhead-star">✳</span>
+        <div>
+          <strong>A few customer favourites</strong>
+          <small>Thoughtfully made, happily enjoyed</small>
+        </div>
+        <span class="subhead-line"></span>
+        <span class="subhead-count">3 GOOD THINGS</span>
+      </div>
+
+      <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+
+      <p class="empty-state" id="empty-state" hidden>
+        No dishes found. Try another search.
+      </p>
+
+      <p class="sample-note">
+        Fresh favourites from our CafeFlow menu.
+      </p>
+    </section>
+
+    <section class="little-note">
+      <div class="note-photo"></div>
+
+      <div class="note-copy">
+        <p class="eyebrow dark">A NOTE FROM OUR KITCHEN</p>
+
+        <h2>Good food tastes<br>better when <em>shared.</em></h2>
+
+        <p>
+          Every cup, plate and little treat is made with care.
+          Thanks for spending a moment with us.
+        </p>
+      </div>
+
+      <span class="note-flower">✿</span>
+    </section>
+  </main>
+
+  <button class="cart-float" id="cart-float">
+    <span class="bag-icon">▱</span>
+
+    <span>
+      <strong>View your order</strong>
+      <small id="cart-summary">Your bag is waiting</small>
+    </span>
+
+    <b id="cart-total">₹0</b>
+    <span class="cart-arrow">↗</span>
+  </button>
+
+  <!-- CART AND CHECKOUT -->
+  <div class="overlay" id="overlay" hidden>
+    <section class="cart-panel" role="dialog"
+      aria-modal="true" aria-labelledby="cart-title">
+
+      <!-- STEP 1: CART -->
+      <div id="cart-review">
+        <div class="cart-head">
+          <div>
+            <p class="eyebrow dark">ALMOST THERE</p>
+            <h2 id="cart-title">Your <em>order.</em></h2>
+          </div>
+
+          <button class="close-cart" id="close-cart"
+            aria-label="Close cart">×</button>
+        </div>
+
+        <div class="cart-items" id="cart-items"></div>
+
+        <div class="cart-empty" id="cart-empty">
+          Your bag is empty. Pick something lovely from the menu.
+        </div>
+
+        <div class="checkout-fields">
+          <label>
+            Your name
+            <input id="customer-name" type="text"
+              placeholder="What should we call you?">
+          </label>
+
+          <label>
+            Table number
+            <input id="table-number" type="text" readonly>
+          </label>
+
+          <label>
+            A little note for the kitchen
+            <textarea id="suggestion" rows="2"
+              placeholder="Less spicy, extra cheese... (optional)"></textarea>
+          </label>
+        </div>
+
+        <div class="bill-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">₹0</strong>
+        </div>
+
+        <div class="bill-row total-row">
+          <span>Total</span>
+          <strong id="grand-total">₹0</strong>
+        </div>
+
+        <button class="place-order" id="place-order">
+          Continue to checkout <span>↗</span>
+        </button>
+
+        <p class="prototype-message" id="prototype-message">
+          Review your order before confirming.
+        </p>
+      </div>
+
+      <!-- STEP 2: CHECKOUT -->
+      <div id="checkout-step" hidden>
+        <div class="cart-head">
+          <div>
+            <p class="eyebrow dark">ONE LAST STEP</p>
+            <h2>Checkout <em>time.</em></h2>
+          </div>
+
+          <button class="close-cart" id="checkout-close"
+            aria-label="Close checkout">×</button>
+        </div>
+
+        <h3>Order summary</h3>
+        <div id="checkout-summary"></div>
+
+        <div class="bill-row">
+          <span>Customer</span>
+          <strong id="checkout-customer"></strong>
+        </div>
+
+        <div class="bill-row total-row">
+          <span>Total to pay</span>
+          <strong id="checkout-total">₹0</strong>
+        </div>
+
+        <h3>Choose payment method</h3>
+
+        <label class="payment-option">
+          <input type="radio" name="payment-method"
+            value="cash" checked>
+          <span>Cash at counter</span>
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment-method"
+            value="online">
+          <span>Online payment</span>
+        </label>
+
+        <button id="back-to-cart" type="button">
+          ← Back to order
+        </button>
+
+        <button class="place-order" id="confirm-order" type="button">
+          Confirm order →
+        </button>
+
+        <p class="prototype-message">
+          Payment gateway integration will be added later.
+        </p>
+      </div>
+
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer>
+    <span class="footer-brand">cafe<span>&</span>flow</span>
+    <span>Made with a little extra love. ♡</span>
+  </footer>
+</body>
+</html>
