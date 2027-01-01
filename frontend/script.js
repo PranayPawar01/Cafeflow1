@@ -1,7 +1,7 @@
-
 const SUPABASE_URL = "https://ooovqoniwmfhbvszguqu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_E1lSH2As1SC7KUOmrid1eg_WxFGDETs";
 const CAFE_SLUG = "cafeflow-demo";
+const OWNER_WHATSAPP = "918007112321";
 
 const menuItems = [
   {
@@ -326,6 +326,17 @@ async function confirmOrder() {
     quantity: qty
   }));
 
+  // Capture readable order details BEFORE clearing the cart
+  const itemsText = [...cart.entries()]
+    .map(([id, qty]) => {
+      const item = menuItems.find(product => product.id === id);
+      return item ? `${item.name} x${qty}` : "";
+    })
+    .filter(Boolean)
+    .join(", ");
+
+  const { total } = getTotals();
+
   button.disabled = true;
   button.textContent = "Submitting order...";
 
@@ -347,6 +358,20 @@ async function confirmOrder() {
     if (error) throw error;
 
     console.log("Order saved:", data);
+
+    // Build pre-typed WhatsApp message and open wa.me link
+    const message =
+      `New CafeFlow Order!\n` +
+      `Customer: ${name}\n` +
+      `Table: ${tableNumber}\n` +
+      `Items: ${itemsText}\n` +
+      `Total: ₹${total}\n` +
+      (suggestion ? `Note: ${suggestion}\n` : "");
+
+    window.open(
+      `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
 
     cart.clear();
 
